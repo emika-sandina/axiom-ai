@@ -1,0 +1,84 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(8, 10, 22, 0.86) 0%, #03040a 48%, #050712 100%),
+    radial-gradient(circle at 0% 28%, rgba(129, 61, 255, 0.34), transparent 32%),
+    radial-gradient(circle at 84% 80%, rgba(28, 118, 255, 0.16), transparent 31%),
+    #03040a;
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 38% 34%, black 0%, transparent 70%);
+  opacity: 0.3;
+}
+
+.app-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.17) 0 1px, transparent 1px),
+    linear-gradient(180deg, transparent, rgba(3, 4, 10, 0.58));
+  background-size: 4px 4px, 100% 100%;
+  opacity: 0.14;
+}
+
+.background-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  filter: blur(42px);
+  opacity: 0.72;
+}
+
+.orb-one {
+  top: 120px;
+  left: -150px;
+  width: 520px;
+  height: 520px;
+  background: rgba(132, 67, 255, 0.38);
+}
+
+.orb-two {
+  right: -220px;
+  bottom: 8%;
+  width: 560px;
+  height: 560px;
+  background: rgba(34, 117, 255, 0.16);
+}
+
+.orb-three {
+  top: -120px;
+  right: 22%;
+  width: 360px;
+  height: 360px;
+  background: rgba(101, 91, 255, 0.12);
+}
+
+@media (max-width: 760px) {
+  .app-shell::before {
+    background-size: 42px 42px;
+  }
+
+  .orb {
+    filter: blur(36px);
+  }
+}
