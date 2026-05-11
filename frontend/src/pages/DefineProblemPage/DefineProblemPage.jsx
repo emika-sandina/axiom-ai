@@ -1,8 +1,11 @@
+import { useState } from "react";
 import "./DefineProblem.css";
 import Navbar from "../../components/Navbar/Navbar";
 import ProblemInputCard from "../../components/ProblemInputCard/ProblemInputCard";
 
 function DefineProblemPage() {
+  const [problem, setProblem] = useState("");
+
   return (
     <main className="app-shell">
       <div className="background-effects" aria-hidden="true">
@@ -24,7 +27,7 @@ function DefineProblemPage() {
             </p>
           </div>
 
-          <ProblemInputCard />
+          <ProblemInputCard problem={problem} setProblem={setProblem} />
         </div>
       </section>
     </main>
