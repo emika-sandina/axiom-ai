@@ -1,7 +1,7 @@
-import "../App.css";
-import Navbar from "../components/Navbar/Navbar";
-import HeroSection from "../components/HeroSection/HeroSection";
-import FeatureCards from "../components/FeatureCards/FeatureCards";
+import "./LandingPage.css";
+import Navbar from "../../components/Navbar/Navbar";
+import HeroSection from "../../components/HeroSection/HeroSection";
+import FeatureCards from "../../components/FeatureCards/FeatureCards";
 
 function LandingPage() {
   return (
@@ -11,7 +11,7 @@ function LandingPage() {
         <span className="orb orb-two" />
         <span className="orb orb-three" />
       </div>
-      <Navbar />
+      <Navbar variant="landing" />
       <HeroSection />
       <FeatureCards />
     </main>
