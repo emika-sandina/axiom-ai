@@ -1,9 +1,9 @@
 import GradientButton from "../GradientButton/GradientButton";
 import "./ProblemInputCard.css";
 
-function ProblemInputCard({ problem, setProblem }) {
+function ProblemInputCard({ problem, setProblem, onSubmit }) {
   return (
-    <form className="problem-card">
+    <form className="problem-card" onSubmit={onSubmit}>
       <label className="problem-card__label" htmlFor="problem-input">
         Problem statement
       </label>
@@ -21,7 +21,9 @@ function ProblemInputCard({ problem, setProblem }) {
           <span aria-hidden="true">#</span>
           Markdown supported
         </span>
-        <GradientButton type="submit">Analyze Problem</GradientButton>
+        <GradientButton type="submit" disabled={!problem.trim()}>
+          Analyze Problem
+        </GradientButton>
       </div>
     </form>
   );
