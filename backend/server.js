@@ -6,9 +6,16 @@ import express from "express";
 
 // Import API routes
 import reviewRoutes from "./routes/reviewRoutes.js";
+
+//Import CORS
+import cors from "cors";
 // Load environment variables from .env
 // Initialize Express app
 const app = express();
+
+//Use CORS
+app.use(cors());
+
 // Middleware to parse incoming JSON requests
 app.use(express.json());
 // Register review routes under /api
