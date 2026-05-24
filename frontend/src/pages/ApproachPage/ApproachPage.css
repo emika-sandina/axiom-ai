@@ -1,0 +1,113 @@
+.approach-shell {
+  overflow-y: auto;
+}
+
+.approach-page {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 124px 0 72px;
+}
+
+.approach-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.approach-page__eyebrow {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid rgba(174, 133, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 0 34px rgba(118, 76, 255, 0.16);
+  color: #ccbaff;
+  font-size: 0.82rem;
+  font-weight: 750;
+  white-space: nowrap;
+  backdrop-filter: blur(18px);
+}
+
+.approach-page h1 {
+  margin: 0;
+  color: #f8f9ff;
+  font-size: clamp(2.65rem, 7vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.95;
+  text-align: center;
+}
+
+.approach-page__header p {
+  margin: 14px 0 0;
+  color: #a6adbc;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.approach-page__notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 91, 118, 0.3);
+  border-radius: 16px;
+  background: rgba(80, 20, 36, 0.38);
+  color: #ffd8df;
+}
+
+.approach-page__notice button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.approach-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.approach-sidebar,
+.approach-main {
+  display: grid;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .approach-page {
+    width: min(100% - 28px, 720px);
+    padding-top: 112px;
+  }
+
+  .approach-page__header {
+    display: flex;
+  }
+
+  .approach-page h1,
+  .approach-page__header p {
+    text-align: center;
+  }
+
+  .approach-page h1 {
+    margin-top: 18px;
+  }
+
+  .approach-layout {
+    grid-template-columns: 1fr;
+  }
+}
