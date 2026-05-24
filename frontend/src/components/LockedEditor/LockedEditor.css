@@ -1,0 +1,97 @@
+.locked-editor {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(10, 14, 30, 0.92), rgba(4, 6, 14, 0.96)),
+    #050712;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.locked-editor.is-unlocked {
+  border-color: rgba(99, 245, 180, 0.35);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.3),
+    0 0 52px rgba(64, 229, 151, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.locked-editor__chrome {
+  display: flex;
+  gap: 8px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.locked-editor__chrome span {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.locked-editor pre {
+  margin: 0;
+  padding: 24px;
+  color: rgba(210, 219, 255, 0.76);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+.locked-editor__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  background:
+    linear-gradient(180deg, rgba(3, 4, 10, 0.56), rgba(3, 4, 10, 0.82)),
+    rgba(3, 4, 10, 0.68);
+  backdrop-filter: blur(7px);
+}
+
+.locked-editor__icon {
+  position: relative;
+  width: 58px;
+  height: 48px;
+  border: 2px solid rgba(221, 211, 255, 0.82);
+  border-radius: 14px;
+  box-shadow: 0 0 32px rgba(141, 99, 255, 0.36);
+}
+
+.locked-editor__icon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -27px;
+  width: 31px;
+  height: 31px;
+  border: 2px solid rgba(221, 211, 255, 0.82);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  transform: translateX(-50%);
+}
+
+.locked-editor__icon span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ddd3ff;
+  transform: translate(-50%, -50%);
+}
+
+.locked-editor__overlay strong {
+  color: #f5f0ff;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
