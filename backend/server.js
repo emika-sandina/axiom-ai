@@ -13,8 +13,9 @@ import cors from "cors";
 // Initialize Express app
 const app = express();
 
-//Use CORS
-app.use(cors());
+// Use CORS (restrict origins via env)
+const corsOrigin = process.env.CORS_ORIGIN || "http://localhost:5173";
+app.use(cors({ origin: corsOrigin }));
 
 // Middleware to parse incoming JSON requests
 app.use(express.json());
