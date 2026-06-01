@@ -119,8 +119,10 @@ function ApproachPage() {
               draftingStatus={draftingStatus}
               error={error}
               isLoading={isLoading}
-              onApproachChange={setApproach}
-              onEvaluate={handleEvaluate}
+              onApproachChange={(value) => {
+                setApproach(value);
+                if (error) setError("");
+              }}
             />
             {feedback && <FeedbackCard feedback={feedback} />}
             <LockedEditor isUnlocked={isEditorUnlocked} />
