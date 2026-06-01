@@ -30,7 +30,7 @@ ${approach}
 Return JSON in this EXACT format:
 
 {
-  "score": 0,
+  "score": 1,
 
   "feedback": "",
 
