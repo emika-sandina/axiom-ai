@@ -1,0 +1,80 @@
+.approach-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)),
+    rgba(8, 11, 24, 0.72);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.3),
+    0 0 46px rgba(112, 76, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px);
+}
+
+.approach-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(164, 98, 255, 0.16), transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(43, 132, 255, 0.11), transparent 38%);
+  opacity: 0.82;
+}
+
+.problem-summary {
+  padding: 20px;
+}
+
+.approach-card__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.approach-card__header h2 {
+  margin: 0;
+  color: #d9def2;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid rgba(119, 225, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(48, 125, 255, 0.12);
+  color: #b9e9ff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  box-shadow: 0 0 22px rgba(73, 158, 255, 0.18);
+}
+
+.problem-summary p {
+  position: relative;
+  z-index: 1;
+  max-height: 360px;
+  margin: 0;
+  overflow: auto;
+  color: #c5cbe0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  text-align: left;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+}
+
+.problem-summary p::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

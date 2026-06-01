@@ -6,9 +6,17 @@ import express from "express";
 
 // Import API routes
 import reviewRoutes from "./routes/reviewRoutes.js";
+
+//Import CORS
+import cors from "cors";
 // Load environment variables from .env
 // Initialize Express app
 const app = express();
+
+// Use CORS (restrict origins via env)
+const corsOrigin = process.env.CORS_ORIGIN || "http://localhost:5173";
+app.use(cors({ origin: corsOrigin }));
+
 // Middleware to parse incoming JSON requests
 app.use(express.json());
 // Register review routes under /api

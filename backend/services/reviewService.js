@@ -27,16 +27,34 @@ ${problem}
 Approach:
 ${approach}
 
-Return ONLY valid JSON:
+Return JSON in this EXACT format:
+
 {
-  "score": number,
-  "feedback": string,
-  "missing": [string],
-  "improvements": [string]
+  "score": 1,
+
+  "feedback": "",
+
+  "missing": [],
+
+  "improvements": [],
+
+  "difficulty": "",
+
+  "coreConcepts": [],
+
+  "expectedLogicSteps": []
 }
 
-score MUST be an integer between 1 and 10 ONLY.
-Never return values above 10.
+RULES:
+
+* score must be between 1 and 10
+* difficulty must be Easy, Medium, or Hard
+* arrays should contain strings only
+* coreConcepts should contain concise technical concepts
+* expectedLogicSteps should contain actionable logical steps
+* return ONLY raw JSON
+* no markdown
+* no explanations outside JSON
 `,
         },
       ],
