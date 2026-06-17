@@ -123,6 +123,7 @@ function ApproachPage() {
                 setApproach(value);
                 if (error) setError("");
               }}
+              onEvaluate={handleEvaluate} 
             />
             {feedback && <FeedbackCard feedback={feedback} />}
             <LockedEditor isUnlocked={isEditorUnlocked} />
