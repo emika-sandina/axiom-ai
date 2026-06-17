@@ -51,6 +51,7 @@ RULES:
 * difficulty must be Easy, Medium, or Hard
 * arrays should contain strings only
 * coreConcepts should contain concise technical concepts
+* always give feedback, missing concepts and suggested improvements 
 * expectedLogicSteps should contain actionable logical steps
 * return ONLY raw JSON
 * no markdown
