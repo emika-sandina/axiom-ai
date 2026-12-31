@@ -2,9 +2,8 @@ import { useState, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import CodeEditor from "../../components/CodeEditor/CodeEditor";
+import { CODE_REVIEW_ENDPOINT } from "../../config/api";
 import "./CodePage.css";
-
-const CODE_REVIEW_ENDPOINT = "/api/review-code";
 
 function CodePage() {
   const location = useLocation();

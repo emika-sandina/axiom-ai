@@ -68,7 +68,18 @@ Create a `.env` file inside the backend folder:
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key
 PORT=5000
+FRONTEND_URL=http://localhost:5173
 ```
+
+`FRONTEND_URL` is the only origin the backend accepts cross-origin browser requests from (CORS).
+
+Create a `.env` file inside the frontend folder:
+
+```env
+VITE_BACKEND_URL=http://localhost:5000
+```
+
+`VITE_BACKEND_URL` is the backend the frontend sends API requests to. Vite reads it at build time, so restart the dev server or rebuild after changing it.
 
 ---
 
@@ -121,7 +132,36 @@ npm run dev
 
 ---
 
-# 🔌 API Endpoint
+# 🔌 API Endpoints
+
+## Validate Problem
+
+Checks that the submitted text is a coding question before the user can move on to the approach step.
+
+### POST
+
+```http
+POST /api/validate-problem
+```
+
+### Request Body
+
+```json
+{
+  "problem": "hello hello"
+}
+```
+
+### Response
+
+```json
+{
+  "valid": false,
+  "reason": "Please describe a programming problem you want to solve."
+}
+```
+
+---
 
 ## Review User Approach
 
