@@ -95,3 +95,63 @@
   font-weight: 900;
   letter-spacing: 0;
 }
+
+.locked-editor__unlock-actions {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(3, 4, 10, 0.2), rgba(3, 4, 10, 0.4));
+  backdrop-filter: blur(4px);
+}
+
+.locked-editor__button {
+  position: relative;
+  min-height: 44px;
+  padding: 12px 32px;
+  border: 1px solid rgba(99, 245, 180, 0.4);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 245, 180, 0.25),
+    rgba(64, 229, 151, 0.15)
+  );
+  color: #63f5b4;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 220ms ease;
+  overflow: hidden;
+}
+
+.locked-editor__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 245, 180, 0.35),
+    rgba(64, 229, 151, 0.25)
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.locked-editor__button:hover {
+  border-color: rgba(99, 245, 180, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(99, 245, 180, 0.35),
+    rgba(64, 229, 151, 0.25)
+  );
+  box-shadow: 0 0 28px rgba(99, 245, 180, 0.25);
+}
+
+.locked-editor__button:active {
+  transform: scale(0.98);
+}
+
+.locked-editor__button span {
+  position: relative;
+  z-index: 1;
+}
