@@ -31,7 +31,9 @@ function ApproachPage() {
 
   async function handleEvaluate() {
     if (!problem) {
-      setError("Problem statement is missing. Return to Define Problem and submit it again.");
+      setError(
+        "Problem statement is missing. Return to Define Problem and submit it again.",
+      );
       return;
     }
 
@@ -72,7 +74,7 @@ function ApproachPage() {
     } catch (requestError) {
       setError(
         requestError.message ||
-          "Unable to reach the review service. Make sure the backend is running on port 5000."
+          "Unable to reach the review service. Make sure the backend is running on port 5000.",
       );
     } finally {
       setIsLoading(false);
@@ -94,7 +96,9 @@ function ApproachPage() {
           <span className="approach-page__eyebrow">Workflow step 02</span>
           <div>
             <h1>Explain Approach</h1>
-            <p>Turn the problem into clear reasoning before moving into code.</p>
+            <p>
+              Turn the problem into clear reasoning before moving into code.
+            </p>
           </div>
         </div>
 
@@ -123,9 +127,15 @@ function ApproachPage() {
                 setApproach(value);
                 if (error) setError("");
               }}
+              onEvaluate={handleEvaluate}
             />
             {feedback && <FeedbackCard feedback={feedback} />}
-            <LockedEditor isUnlocked={isEditorUnlocked} />
+            <LockedEditor
+              isUnlocked={isEditorUnlocked}
+              problem={problem}
+              approach={approach}
+              feedback={feedback}
+            />
           </div>
         </div>
       </section>

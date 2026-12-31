@@ -1,6 +1,21 @@
+import { useNavigate } from "react-router-dom";
 import "./LockedEditor.css";
 
-function LockedEditor({ isUnlocked }) {
+function LockedEditor({ isUnlocked, problem, approach, feedback }) {
+  const navigate = useNavigate();
+
+  const handleStartCoding = () => {
+    navigate("/code", {
+      state: {
+        problem,
+        approach,
+        difficulty: feedback?.difficulty,
+        coreConcepts: feedback?.coreConcepts || [],
+        expectedLogicSteps: feedback?.expectedLogicSteps || [],
+      },
+    });
+  };
+
   return (
     <section className={`locked-editor ${isUnlocked ? "is-unlocked" : ""}`}>
       <div className="locked-editor__chrome">
@@ -19,6 +34,17 @@ function LockedEditor({ isUnlocked }) {
             <span />
           </div>
           <strong>EDITOR LOCKED</strong>
+        </div>
+      )}
+      {isUnlocked && (
+        <div className="locked-editor__unlock-actions">
+          <button
+            type="button"
+            className="locked-editor__button"
+            onClick={handleStartCoding}
+          >
+            Start Coding
+          </button>
         </div>
       )}
     </section>

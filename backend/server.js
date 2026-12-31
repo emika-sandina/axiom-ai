@@ -6,6 +6,7 @@ import express from "express";
 
 // Import API routes
 import reviewRoutes from "./routes/reviewRoutes.js";
+import codeReviewRoutes from "./routes/codeReviewRoutes.js";
 
 //Import CORS
 import cors from "cors";
@@ -21,12 +22,11 @@ app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 // Register review routes under /api
 app.use("/api", reviewRoutes);
+app.use("/api", codeReviewRoutes);
 // Define server port
 const PORT = process.env.PORT || 5000;
 
 // Start server
 app.listen(PORT, () => {
-  console.log(
-    `Server running on port ${PORT}`
-  );
+  console.log(`Server running on port ${PORT}`);
 });
