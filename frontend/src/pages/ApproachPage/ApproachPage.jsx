@@ -6,9 +6,8 @@ import AIExtractionCard from "../../components/AIExtractionCard/AIExtractionCard
 import ApproachEditor from "../../components/ApproachEditor/ApproachEditor";
 import FeedbackCard from "../../components/FeedbackCard/FeedbackCard";
 import LockedEditor from "../../components/LockedEditor/LockedEditor";
+import { REVIEW_ENDPOINT } from "../../config/api";
 import "./ApproachPage.css";
-
-const REVIEW_ENDPOINT = "/api/review-approach";
 
 function ApproachPage() {
   const location = useLocation();
